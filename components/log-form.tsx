@@ -20,7 +20,8 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
-import { logNewMeal } from "@/app/meals/add/log_meal"
+import { logNewMeal } from "@/app/meal_actions"
+import { toast } from "sonner"
 
 export function MealLogForm() {
   const [kcal, setKcal] = useState("")
@@ -33,7 +34,7 @@ export function MealLogForm() {
 
   const logMeal = async (dateTime: Date) => {
     if (!kcal || isNaN(Number(kcal))) {
-      alert("Please enter a valid kcal number")
+      toast.warning("Please enter a valid calorie number!")
       return
     }
 
@@ -93,65 +94,56 @@ export function MealLogForm() {
           />
         </div>
 
-        <Collapsible
-          open={dateAccordionOpen}
-          onOpenChange={setDateAccordionOpen}
-          className="flex flex-col items-center justify-center gap-2"
-        >
-          <CollapsibleTrigger className="flex w-full flex-row items-center justify-between text-sm">
-            <Label className="hover:cursor-pointer">Custom Date & Time (optional)</Label>
-            {dateAccordionOpen ? (
-              <ChevronUp height={16}></ChevronUp>
-            ) : (
-              <ChevronDown height={16}></ChevronDown>
-            )}
-          </CollapsibleTrigger>
-          <CollapsibleContent className="w-full">
-            <div className="space-y-2">
-              <div className="flex gap-2">
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <Button
-                      variant="outline"
-                      className={cn(
-                        "flex-1 justify-start text-left font-normal",
-                        !selectedDate && "text-muted-foreground"
-                      )}
-                    >
-                      <CalendarIcon className="mr-2 h-4 w-4" />
-                      {selectedDate
-                        ? format(selectedDate, "PPP")
-                        : "Pick a date"}
-                    </Button>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0" align="start">
-                    <Calendar
-                      mode="single"
-                      selected={selectedDate}
-                      onSelect={setSelectedDate}
-                    />
-                  </PopoverContent>
-                </Popover>
-                <Input
-                  type="time"
-                  value={timeValue}
-                  onChange={(e) => setTimeValue(e.target.value)}
-                  className="w-28"
+        <div className="space-y-2">
+          <Label className="">Custom Date & Time (optional)</Label>
+          <div className="flex gap-2">
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  variant="outline"
+                  className={cn(
+                    "flex-1 justify-start text-left font-normal",
+                    !selectedDate && "text-muted-foreground"
+                  )}
+                >
+                  <CalendarIcon className="mr-2 h-4 w-4" />
+                  {selectedDate ? format(selectedDate, "PPP") : "Pick a date"}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="start">
+                <Calendar
+                  mode="single"
+                  selected={selectedDate}
+                  onSelect={setSelectedDate}
                 />
-              </div>
-            </div>
-          </CollapsibleContent>
-        </Collapsible>
+              </PopoverContent>
+            </Popover>
+            <Input
+              type="time"
+              value={timeValue}
+              onChange={(e) => setTimeValue(e.target.value)}
+              className="w-28"
+            />
+          </div>
+        </div>
       </div>
 
       <div className="flex gap-3">
-        <Button onClick={handleLogNow} className="flex-1">
+        <Button
+          onClick={async () => {
+            await handleLogNow()
+            toast.success("Meal logged successfully.")
+          }}
+          className="flex-1"
+          disabled={kcal == ""}
+        >
           Log Now
         </Button>
         <Button
-          onClick={handleLogAtDateTime}
+          onClick={async () => { await handleLogAtDateTime(); toast.success("Meal logged successfully.")}}
           variant="outline"
           className="flex-1"
+          disabled={kcal == "" || !selectedDate}
         >
           Log at Date/Time
         </Button>
