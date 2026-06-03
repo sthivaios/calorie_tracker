@@ -25,7 +25,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
   }
 
   return (
-    <div className="items-cneter flex w-[50%] justify-start">
+    <div className="items-cneter flex w-[75%] justify-start">
       <Tabs defaultValue={tab} className="w-full">
         <div className="mb-10 flex flex-row items-center gap-2">
           <TabsList className="flex w-full flex-row">
