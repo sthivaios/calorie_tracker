@@ -10,6 +10,8 @@ RUN pnpm install
 
 COPY . .
 
+RUN pnpm dlx prisma generate
+
 RUN pnpm build
 
 COPY entrypoint.sh .
