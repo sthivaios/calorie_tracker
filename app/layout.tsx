@@ -4,6 +4,7 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/ui/theme-toggle"
+import { Toaster } from "@/components/ui/sonner"
 
 const manrope = Manrope({subsets:['latin'],variable:'--font-sans'})
 
@@ -48,6 +49,7 @@ export default function RootLayout({
             {children}
           </div>
         </ThemeProvider>
+        <Toaster richColors={true} />
       </body>
     </html>
   )
