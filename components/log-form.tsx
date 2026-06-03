@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { format } from "date-fns"
-import { ArrowDown, CalendarIcon, ChevronDown, ChevronUp } from "lucide-react"
+import { CalendarIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -14,23 +14,22 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
-
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible"
 import { logNewMeal } from "@/app/meal_actions"
 import { toast } from "sonner"
 
 export function MealLogForm() {
-  const [kcal, setKcal] = useState("")
+  const [kcal, setKcal] = useState(0)
   const [description, setDescription] = useState("")
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined)
   const [timeValue, setTimeValue] = useState("00:00")
-  const [dateAccordionOpen, setDateAccordionOpen] = useState(false);
+  const [dateAccordionOpen, setDateAccordionOpen] = useState(false)
 
-  const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const clearFields = () => {
+    setKcal(0)
+    setDescription("")
+    setSelectedDate(undefined)
+    setTimeValue("")
+  }
 
   const logMeal = async (dateTime: Date) => {
     if (!kcal || isNaN(Number(kcal))) {
@@ -38,12 +37,9 @@ export function MealLogForm() {
       return
     }
 
-    await logNewMeal(Number(kcal), description.trim(), dateTime);
+    await logNewMeal(Number(kcal), description.trim(), dateTime)
 
-    setKcal("")
-    setDescription("")
-    setSelectedDate(undefined)
-    setTimeValue("")
+    clearFields();
   }
 
   const handleLogNow = async () => {
@@ -54,7 +50,7 @@ export function MealLogForm() {
     if (!selectedDate) {
       alert("Please select a date")
       if (!dateAccordionOpen) {
-        setDateAccordionOpen(true);
+        setDateAccordionOpen(true)
       }
       return
     }
@@ -78,7 +74,7 @@ export function MealLogForm() {
             type="number"
             placeholder="Enter calories"
             value={kcal}
-            onChange={(e) => setKcal(e.target.value)}
+            onChange={(e) => setKcal(Number(e.target.value))}
             min="0"
           />
         </div>
@@ -135,15 +131,18 @@ export function MealLogForm() {
             toast.success("Meal logged successfully.")
           }}
           className="flex-1"
-          disabled={kcal == ""}
+          disabled={kcal < 1}
         >
           Log Now
         </Button>
         <Button
-          onClick={async () => { await handleLogAtDateTime(); toast.success("Meal logged successfully.")}}
+          onClick={async () => {
+            await handleLogAtDateTime()
+            toast.success("Meal logged successfully.")
+          }}
           variant="outline"
           className="flex-1"
-          disabled={kcal == "" || !selectedDate}
+          disabled={kcal < 1 || !selectedDate}
         >
           Log at Date/Time
         </Button>
