@@ -36,12 +36,10 @@ export async function deleteMeal(
 }
 
 export async function updateDailyCalorieLimit(new_value: number) {
-  const response = await prisma.kVP.update({
-    where: {
-      id: "daily_calorie_limit"
-    }, data: {
-      value: new_value.toString()
-    }
+  const response = await prisma.kVP.upsert({
+    where: { id: "daily_calorie_limit" },
+    update: { value: new_value.toString() },
+    create: { id: "daily_calorie_limit", value: new_value.toString() },
   })
 
   revalidatePath("/")
