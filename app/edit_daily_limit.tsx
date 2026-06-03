@@ -14,7 +14,6 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import React from "react"
-import prisma from "@/lib/prisma"
 import { updateDailyCalorieLimit } from "@/app/meal_actions"
 import { toast } from "sonner"
 
@@ -44,20 +43,33 @@ export function EditDailyLimit(props: { current_daily_limit: number }) {
             <Input
               id="sheet-demo-name"
               value={value}
+              type="number"
               onChange={(event) => setValue(Number(event.target.value))}
             />
           </div>
         </div>
         <SheetFooter>
-          <Button onClick={async () => {
-            await handle_save_changes();
-            setSheetOpen(false);
-            toast.success(`Daily calorie limit updated!`, {
-              description: `New limit: ${value} kcal`,
-            })
-          }}>Save changes</Button>
+          <Button
+            disabled={value == props.current_daily_limit || value < 1}
+            onClick={async () => {
+              await handle_save_changes()
+              setSheetOpen(false)
+              toast.success(`Daily calorie limit updated!`, {
+                description: `New limit: ${value} kcal`,
+              })
+            }}
+          >
+            Save changes
+          </Button>
           <SheetClose asChild>
-            <Button variant="outline" onClick={() => {setValue(props.current_daily_limit)}}>Cancel</Button>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setValue(props.current_daily_limit)
+              }}
+            >
+              Cancel
+            </Button>
           </SheetClose>
         </SheetFooter>
       </SheetContent>
