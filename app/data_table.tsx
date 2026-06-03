@@ -68,8 +68,15 @@ export function DataTable(props: { data: Meal[] }) {
                   <TableCell>{row.consumedAt.toLocaleString()}</TableCell>
                   <TableCell>{row.description ?? "-"}</TableCell>
                   <TableCell>
-                    <Button>
-                      <Trash />
+                    <Button
+                      variant="destructive"
+                      className="h-max px-4 py-1"
+                      onClick={async () => {
+                        await deleteMeal(row.id)
+                        toast.success("Meal deleted successfully.")
+                      }}
+                    >
+                      <Trash height={2} width={2} />
                     </Button>
                   </TableCell>
                 </TableRow>
@@ -83,7 +90,14 @@ export function DataTable(props: { data: Meal[] }) {
                   <TableCell>{row.consumedAt.toLocaleString()}</TableCell>
                   <TableCell>{row.description ?? "-"}</TableCell>
                   <TableCell>
-                    <Button variant="destructive" className="px-4 py-1 h-max" onClick={async () => { await deleteMeal(row.id); toast.success("Meal deleted successfully.")}}>
+                    <Button
+                      variant="destructive"
+                      className="h-max px-4 py-1"
+                      onClick={async () => {
+                        await deleteMeal(row.id)
+                        toast.success("Meal deleted successfully.")
+                      }}
+                    >
                       <Trash height={2} width={2} />
                     </Button>
                   </TableCell>
