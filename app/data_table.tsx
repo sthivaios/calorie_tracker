@@ -21,7 +21,7 @@ import { toast } from "sonner"
 
 export function DataTable(props: { data: Meal[] }) {
 
-  const [showOnlyToday, setShowOnlyToday] = React.useState(false);
+  const [showOnlyToday, setShowOnlyToday] = React.useState(true);
 
   const today = new Date()
 
